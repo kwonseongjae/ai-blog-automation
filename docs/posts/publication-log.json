@@ -70,5 +70,11 @@
     "title": "블로그 자동화에서 하루 한 번 발행을 지키는 방법",
     "url": "https://jacks-aiblog.tistory.com/19",
     "date": "2026-12-22"
+  },
+  {
+    "id": "validator-cases-guide",
+    "title": "블로그 발행 자동화: 발행기가 잘못된 원고를 발행 전에 막는 방법, 규칙 13가지를 일부러 어겨 본 기록",
+    "url": "https://jacks-aiblog.tistory.com/20",
+    "date": "2026-12-22"
   }
 ]
