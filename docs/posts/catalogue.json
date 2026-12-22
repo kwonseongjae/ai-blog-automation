@@ -1174,7 +1174,7 @@
  {
   "id": "claude-subagent-troubleshooting-guide",
   "kind": "guide",
-  "category": "AI 시작하기",
+  "category": "실패와 해결",
   "title": "Claude Code 서브에이전트가 안 불릴 때 점검하는 순서: 위치·머리글·이름·도구 설정을 하나씩 어겨 본 기록",
   "sources": [
    "https://code.claude.com/docs/en/sub-agents",
@@ -1341,7 +1341,7 @@
  {
   "id": "selenium-session-not-created",
   "kind": "guide",
-  "category": "Python·자동화",
+  "category": "실패와 해결",
   "title": "session not created: Selenium에서 크롬 158에 드라이버 157은 되고 156은 막혔다",
   "sources": [
    "https://www.selenium.dev/documentation/selenium_manager/",
@@ -1396,7 +1396,7 @@
  {
   "id": "apps-script-offline-queue",
   "kind": "guide",
-  "category": "프로젝트 적용기",
+  "category": "실패와 해결",
   "title": "Apps Script 웹앱에서 Service Worker가 등록되지 않는 이유와 오프라인 대안",
   "sources": [
    "https://developers.google.com/apps-script/guides/web",
@@ -1448,7 +1448,7 @@
  {
   "id": "git-add-undo-guide",
   "kind": "guide",
-  "category": "AI 시작하기",
+  "category": "실패와 해결",
   "title": "git add 취소: 첫 커밋 전에는 git restore가 실패했다, 상황별 명령 4가지",
   "sources": [
    "https://git-scm.com/docs/git-restore",
@@ -1502,7 +1502,7 @@
  {
   "id": "sheets-phone-raw",
   "kind": "guide",
-  "category": "프로젝트 적용기",
+  "category": "실패와 해결",
   "title": "구글 시트 전화번호의 +가 사라질 때: Sheets API에서 RAW로 저장해 해결했다",
   "sources": [
    "https://developers.google.com/workspace/sheets/api/reference/rest/v4/ValueInputOption",
@@ -1618,7 +1618,7 @@
  {
   "id": "wsl-memory-limit",
   "kind": "guide",
-  "category": "AI 시작하기",
+  "category": "실패와 해결",
   "title": "WSL 메모리 줄이기: .wslconfig를 고쳐도 그대로였던 이유는 재시작이었다",
   "sources": [
    "https://learn.microsoft.com/windows/wsl/wsl-config",

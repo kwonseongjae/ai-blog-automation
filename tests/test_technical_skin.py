@@ -1,6 +1,7 @@
 import unittest
 
 from automation import technical_skin
+from automation.learning_blog import CATEGORIES
 from automation.technical_skin import side_promo, start_here, transform
 
 
@@ -44,14 +45,14 @@ class TechnicalSkinTests(unittest.TestCase):
         self.assertIn('https://jacks-aiblog.tistory.com/3', start_here())
         original = technical_skin.START_HERE
         try:
-            technical_skin.START_HERE = (('외부', 'https://evil.test/3'),)
+            technical_skin.START_HERE = (('질문', '답', 'https://evil.test/3'),)
             with self.assertRaises(ValueError):
                 start_here()
         finally:
             technical_skin.START_HERE = original
 
     def test_side_promo_only_own_urls(self):
-        self.assertIn('https://jacks-aiblog.tistory.com/3', side_promo())
+        self.assertIn('https://jacks-aiblog.tistory.com/18', side_promo())
         original = technical_skin.SIDE_LINKS
         try:
             for url in ('https://evil.test/3', 'https://github.com/other/repo'):
@@ -93,17 +94,16 @@ class TechnicalSkinTests(unittest.TestCase):
         self.assertIn('<s_search>검색</s_search>', result)
         self.assertEqual(result.count('<s_sidebar_element>'), 3)
         self.assertNotIn('default_L.png', result)
-        self.assertIn('AI 코딩 도구, 설정부터 같이 확인합니다', result)
+        self.assertIn('먼저 해 보고 알려드릴게요', result)
         topics = result.split('class="learning-topics"')[1].split('</nav>')[0]
-        for name in ('AI 시작하기', '도구·모델 비교', '프로젝트 적용기'):
+        for name in CATEGORIES:
             self.assertIn(name, topics)
-        self.assertEqual(topics.count('<a '), 3)
-        self.assertNotIn('Python·자동화', topics)
+        self.assertEqual(topics.count('<a '), 5)
+        self.assertIn('실패와 해결', topics)
         principles = result.split('class="learning-principles"')[1].split('</ul>')[0]
-        for text in ('하루 최대 한 편', '직접 실행해 확인한 내용', '확인일과 공식 출처'):
+        for text in ('실행한 명령과 결과', '확인한 날짜와 환경', '공식 문서 링크'):
             self.assertIn(text, principles)
-        self.assertIn('처음이라면 이 순서로', result)
-        self.assertIn('<code>codex --version</code>', result)
+        self.assertEqual(result.count('class="learning-ask"'), 4)
         self.assertNotIn('class="learning-cards"', result)
         self.assertIn('Jack', result)
         self.assertIn('aria-label="블로그 메뉴"', result)

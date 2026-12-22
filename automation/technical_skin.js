@@ -75,6 +75,9 @@
   document.querySelectorAll('.learning-menu a').forEach(function(a){
     if(emptyCategories.has(new URL(a.href,location.href).pathname))a.closest('li').hidden=true;
   });
+  document.querySelectorAll('.learning-topics a').forEach(function(a){
+    if(emptyCategories.has(new URL(a.href,location.href).pathname))a.closest('li').hidden=true;
+  });
   document.querySelectorAll('.learning-topics em[data-count-for]').forEach(function(em){
     var name=decodeURIComponent(em.getAttribute('data-count-for'));
     document.querySelectorAll('.tt_category .link_item').forEach(function(a){

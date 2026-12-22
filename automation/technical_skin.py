@@ -6,20 +6,20 @@ from urllib.parse import quote
 from automation.learning_blog import CATEGORIES, REPOSITORY, validate_url
 
 BLOG_TITLE = 'Jack의 AI 개발노트'
-# 처음이라면 읽는 순서: 실제로 이어서 읽는 순서라서 번호를 붙인다. 새 입문 글이 발행되면 한 줄 추가한다.
-START_HERE = (('AI 에이전트란? 챗봇과 다른 점과 처음 맡길 일 3가지', 'https://jacks-aiblog.tistory.com/3'),
-              ('Codex 설치 방법: 처음 쓸 때 로그인·작업 폴더까지 확인하는 법', 'https://jacks-aiblog.tistory.com/4'))
-# 대문 주제 목록: 분류 이름(CATEGORIES 앞 세 개)과 한 줄 설명
-TOPIC_NOTES = ('설치, 로그인, 지침 파일, 권한 같은 첫 설정', '같은 과제를 맡겨 보고 차이를 기록합니다', '직접 만든 프로젝트에 쓴 방법과 결과')
-# 대문 실행 기록 예시: 실제로 실행한 명령과 결과만 적는다(Codex 첫 설정 글의 확인 값).
-RECORD = (('명령', 'codex --version'), ('결과', 'codex-cli 0.167.2'))
-RECORD_NOTE = '2026-11-15 · Linux · 1회 실행'
-PRINCIPLES = ('하루 최대 한 편', '직접 실행해 확인한 내용', '확인일과 공식 출처 표기')
+# 대문 질문과 답: 처음 쓰는 사람이 실제로 막히는 질문 → 짧은 답 → 확인한 글.
+START_HERE = (
+    ('AI 에이전트는 챗봇이랑 뭐가 달라요?', '차이를 먼저 보고, 처음 맡기기 좋은 일 3가지부터 해 보세요.', 'https://jacks-aiblog.tistory.com/3'),
+    ('설치했는데 명령을 못 찾는대요', 'WSL의 PATH와 로그인 상태를 차례로 확인하면 됩니다.', 'https://jacks-aiblog.tistory.com/4'),
+    ('지침 파일을 써 놨는데 안 따라요', '이름·위치·크기를 하나씩 바꾸며 표식 한 줄로 확인해 봅니다.', 'https://jacks-aiblog.tistory.com/17'),
+    ('어떤 모델을 골라야 하죠?', '같은 버그를 여러 모델에 맡겨 본 결과를 비교했습니다.', 'https://jacks-aiblog.tistory.com/12'))
+# 대문 주제 목록: CATEGORIES 순서와 같은 한 줄 설명
+TOPIC_NOTES = ('설치, 로그인, 지침 파일, 권한 같은 첫 설정', '같은 과제를 맡겨 보고 차이를 기록합니다',
+               '직접 만든 프로젝트에 쓴 방법과 고른 이유', '막힌 증상에서 원인을 찾고 다시 확인한 과정', '반복 작업을 줄이는 작은 스크립트')
+PRINCIPLES = ('실행한 명령과 결과', '확인한 날짜와 환경', '공식 문서 링크')
 # 사이드바 안내 상자: (제목, 설명, 주소). 주소는 내 블로그 글이나 내 저장소만 허용한다.
 ABOUT_URL = 'https://jacks-aiblog.tistory.com/pages/about'
 SIDE_LINKS = (('블로그 소개', '지키는 기준과 글을 만드는 방법', ABOUT_URL),
-              ('AI 에이전트란?', '챗봇과 다른 점, 처음 맡길 일', 'https://jacks-aiblog.tistory.com/3'),
-              ('Codex 처음 쓰기', '설치와 로그인, 첫 요청까지', 'https://jacks-aiblog.tistory.com/4'),
+              ('24일 멈춘 발행기 고치기', '이 블로그를 올리는 프로젝트의 실패 기록', 'https://jacks-aiblog.tistory.com/18'),
               ('실습 코드', '글에 쓴 코드와 실행 기록', REPOSITORY))
 # 검색엔진 소유 확인 태그(공개 값). 서치콘솔·서치어드바이저 확인이 끝난 뒤에도 지우지 않는다.
 VERIFY = ('<meta name="google-site-verification" content="kiT270Ci3IlqxFGJc5FkJyqgmk1WbyalXPzMM0uSE6E" />\n'
@@ -42,32 +42,29 @@ def side_promo():
         if not url.startswith(REPOSITORY) and url != ABOUT_URL:
             validate_url(url)
         items.append(f'<li><a href="{url}"><strong>{title}</strong><span>{note}</span></a></li>')
-    return '<section class="learning-promo" aria-label="처음 쓰는 분께"><h3>처음 쓰는 분께</h3><ul>' + ''.join(items) + '</ul></section>'
+    return '<section class="learning-promo" aria-label="먼저 볼 것"><h3>먼저 볼 것</h3><ul>' + ''.join(items) + '</ul></section>'
 
 
 def start_here():
-    items = ''.join(f'<li><a href="{validate_url(url)}">{title}</a></li>' for title, url in START_HERE)
-    return f'<div class="learning-start"><h3>처음이라면 이 순서로</h3><ol>{items}</ol></div>'
+    items = ''.join(f'<li class="learning-ask"><a href="{validate_url(url)}"><q>{ask}</q><span>{answer}</span></a></li>'
+                    for ask, answer, url in START_HERE)
+    return f'<div class="learning-talk"><h3>처음에 많이 막히는 질문</h3><ul>{items}</ul></div>'
 
 
 def home():
     topics = ''.join(f'<li><a href="/category/{quote(name)}"><strong>{name}</strong><span>{note}</span><em data-count-for="{quote(name)}"></em></a></li>'
-                     for name, note in zip(CATEGORIES[:3], TOPIC_NOTES))
-    record = ''.join(f'<dt>{k}</dt><dd><code>{v}</code></dd>' for k, v in RECORD)
+                     for name, note in zip(CATEGORIES, TOPIC_NOTES, strict=True))
     rules = ''.join(f'<li>{text}</li>' for text in PRINCIPLES)
     return f"""<!-- learning-home:start -->
 <section id="learning-home" class="learning-home" aria-labelledby="learning-title">
   <div class="learning-lead-block">
-    <h2 id="learning-title">AI 코딩 도구, 설정부터 같이 확인합니다</h2>
-    <p class="learning-lead">Codex와 Claude Code를 직접 실행해 보고 되는 것과 막히는 것을 기록합니다. 처음 쓰는 분도 따라 할 수 있게 한 단계씩 씁니다.</p>
-    {start_here()}
+    <p class="learning-hello">AI로 도구를 만드는 개발자 Jack입니다</p>
+    <h2 id="learning-title">막히는 곳마다,<br>먼저 해 보고 알려드릴게요</h2>
+    <p class="learning-lead">AI 코딩 도구를 처음 쓰는 분을 위한 노트입니다. 직접 실행한 명령과 결과, 실패했던 이유까지 순서대로 적습니다.</p>
+    <p class="learning-keep">글마다 남기는 것</p>
+    <ul class="learning-principles">{rules}<li><a class="learning-repo" href="{REPOSITORY}" target="_blank" rel="noopener">GitHub에 올린 코드</a></li></ul>
   </div>
-  <figure class="learning-record" aria-label="실행 기록 예시">
-    <figcaption>모든 글에 붙는 실행 기록</figcaption>
-    <dl>{record}<dt>확인</dt><dd><mark>{RECORD_NOTE}</mark></dd></dl>
-    <ul class="learning-principles">{rules}</ul>
-    <a class="learning-repo" href="{REPOSITORY}" target="_blank" rel="noopener">글에 쓴 코드와 실행 기록은 GitHub에 있습니다</a>
-  </figure>
+  {start_here()}
 </section>
 <nav class="learning-topics" aria-label="주제">
   <h3>주제별로 읽기</h3>
@@ -76,7 +73,7 @@ def home():
 <!-- learning-home:end -->"""
 
 
-PROFILE = """<section class="learning-profile" aria-label="블로그 소개"><h3 class="title-sidebar">Jack</h3><p>AI 도구를 처음 쓰는 개발자를 위해<br>설정과 비교, 직접 만든 프로젝트에<br>적용한 과정을 기록합니다.</p><p>실행한 내용과 예시를 구분하고,<br>코드와 참고 문서를 남깁니다.</p></section>"""
+PROFILE = """<section class="learning-profile" aria-label="블로그 소개"><h3 class="title-sidebar">Jack</h3><p>AI로 작은 도구를 만들고,<br>처음 쓰는 분도 따라올 수 있게<br>과정을 풀어 적습니다.</p><p>안 된 방법과 그 이유도<br>빼지 않고 남깁니다.</p></section>"""
 
 COVER = '<span class="learning-cover" aria-hidden="true"><span class="learning-cover-category">[##_list_rep_category_##]</span><strong>[##_list_rep_title_text_##]</strong></span>'
 

@@ -20,7 +20,7 @@ from automation.demand import demand_issues, editorial_issues
 
 BLOG = 'jacks-aiblog.tistory.com'
 REPOSITORY = 'https://github.com/kwonseongjae/ai-blog-automation'
-CATEGORIES = ('AI 시작하기', '도구·모델 비교', '프로젝트 적용기', 'Python·자동화')
+CATEGORIES = ('AI 시작하기', '도구·모델 비교', '프로젝트 적용기', '실패와 해결', 'Python·자동화')
 ROOT = Path(__file__).resolve().parents[1]
 
 

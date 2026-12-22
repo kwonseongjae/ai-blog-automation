@@ -84,7 +84,7 @@ class LearningBlogTests(unittest.TestCase):
 
     def test_default_tags(self):
         self.assertEqual(default_tags('Python·자동화'), ['Python', '자동화'])
-        for name in ('AI 시작하기', '도구·모델 비교', '프로젝트 적용기', '미등록'):
+        for name in ('AI 시작하기', '도구·모델 비교', '프로젝트 적용기', '실패와 해결', '미등록'):
             self.assertEqual(default_tags(name), ['AI 활용'])
 
     def project(self, **kw):
