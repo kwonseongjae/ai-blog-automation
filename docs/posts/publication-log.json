@@ -58,5 +58,11 @@
     "title": "CLAUDE.md·AGENTS.md 지침 파일이 적용 안 될 때 점검하는 순서: 이름·위치·크기·요청을 하나씩 바꿔 표식 한 줄로 확인한 기록",
     "url": "https://jacks-aiblog.tistory.com/17",
     "date": "2026-12-22"
+  },
+  {
+    "id": "daily-publish-outage",
+    "title": "티스토리 자동 발행이 24일 멈춘 이유: 로그인 만료보다 기록 순서가 문제였다",
+    "url": "https://jacks-aiblog.tistory.com/18",
+    "date": "2026-12-22"
   }
 ]
