@@ -103,7 +103,9 @@ def validate_article(article, root):
     for source in article['sources']:
         p = urlsplit(source)
         official = p.netloc in {'docs.python.org', 'www.sqlite.org', 'learn.chatgpt.com',
-                               'developers.openai.com', 'code.claude.com', 'www.anthropic.com'}
+                               'developers.openai.com', 'code.claude.com', 'www.anthropic.com',
+                               'www.selenium.dev', 'developer.chrome.com', 'git-scm.com', 'learn.microsoft.com',
+                               'developers.google.com', 'developer.mozilla.org'}
         official_repo = p.netloc == 'github.com' and any(
             p.path == repo or p.path.startswith(repo + '/') for repo in
             ('/openai/codex', '/anthropics/claude-code', '/anthropics/skills',

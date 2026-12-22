@@ -26,8 +26,8 @@ class CatalogueTests(unittest.TestCase):
         catalogue = load('catalogue.json')
         ids = [e['id'] for e in catalogue]
         self.assertEqual(ids[:3], ['python-kst-date', 'python-path-base', 'ai-agent-first-task'])
-        self.assertEqual(ids[-1], 'codex-headless-scripting-guide')
-        self.assertEqual(len(ids), 25)
+        self.assertEqual(ids[-1], 'wsl-memory-limit')
+        self.assertEqual(len(ids), 31)
         validate_catalogue(catalogue, ROOT)
 
     def test_covers_keep_white_design(self):
