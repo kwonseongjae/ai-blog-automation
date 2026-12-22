@@ -7,6 +7,7 @@ import html
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -384,6 +385,16 @@ def record_publication(root, entry):
         subprocess.run(['git', *AUTHOR, *args], cwd=root, check=True, timeout=60)
 
 
+def refresh_profile():
+    """프로필 README의 최신 글 목록을 바로 갱신한다. 실패해도 6시간마다 도는 예약 실행이 채운다."""
+    gh = shutil.which('gh') or str(Path.home() / '.local/bin/gh')
+    try:
+        subprocess.run([gh, 'workflow', 'run', 'learning-blog.yml', '-R', 'kwonseongjae/kwonseongjae'],
+                       check=True, timeout=30, capture_output=True)
+    except (OSError, subprocess.SubprocessError) as error:
+        return type(error).__name__
+
+
 def resolve_pending(state_dir, url=None, *, clear=False, verify=None, now=None):
     with (state_dir / 'publish.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
@@ -466,6 +477,9 @@ def main():
             record_publication(ROOT, record)
         except Exception as error:  # 글은 이미 발행됐으므로 기록 실패는 알리되 발행 결과는 유지한다
             result['record_error'] = f'{type(error).__name__}: {str(error)[:200]}'
+        profile_error = refresh_profile()
+        if profile_error:
+            result['profile_error'] = profile_error
     save_json(state_dir / 'status.json', result | {'checked_at': datetime.now(timezone.utc).isoformat()})
     print(json.dumps(result, ensure_ascii=False))
     if not args.dry_run:
