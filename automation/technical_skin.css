@@ -251,7 +251,7 @@ html.learning-popular-on .article-type-common:not(.learning-clone){display:none!
 .learning-ask span{display:block;margin-top:3px;font-size:14px;line-height:1.65;color:var(--learn-muted);word-break:keep-all}
 .learning-ask a:hover q{color:var(--learn-link);text-decoration:underline;text-underline-offset:5px}
 .article-type-common .thumbnail{box-shadow:none;border:1px solid var(--learn-line);box-sizing:border-box}
-.article-view :is(p,li,h2,h3,td,th,blockquote){font-family:inherit!important}
+.article-view,.article-view .contents_style,.article-view :is(p,li,h2,h3,td,th,blockquote){font-family:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif!important}
 .article-view p,.article-view li{font-size:17px}
 .article-view h2{border-top:0;padding-top:0}
 .article-view h2:before{content:'';display:block;width:28px;height:4px;margin:0 0 14px;border-radius:2px;background:var(--learn-sun)}
