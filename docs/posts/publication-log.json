@@ -64,5 +64,11 @@
     "title": "티스토리 자동 발행이 24일 멈춘 이유: 로그인 만료보다 기록 순서가 문제였다",
     "url": "https://jacks-aiblog.tistory.com/18",
     "date": "2026-12-22"
+  },
+  {
+    "id": "daily-publish-state",
+    "title": "블로그 자동화에서 하루 한 번 발행을 지키는 방법",
+    "url": "https://jacks-aiblog.tistory.com/19",
+    "date": "2026-12-22"
   }
 ]
