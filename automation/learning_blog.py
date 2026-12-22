@@ -289,7 +289,7 @@ def save_json(path, data):
 
 
 def publish_daily(state_dir, catalogue, *, root, publish, verify, now=None, dry_run=False,
-                  check_login=None):
+                  check_login=None, allow_extra=False):
     fixed_time = now is not None
     now = now or datetime.now(timezone.utc)
     today = kst_day(now)
@@ -305,7 +305,7 @@ def publish_daily(state_dir, catalogue, *, root, publish, verify, now=None, dry_
             raise ValueError('발행 상태가 손상되었습니다')
         if state.get('pending'):
             return {'status': 'needs_confirmation', 'pending': state['pending']}
-        if any(x['date'] == today for x in state['posted']):
+        if not allow_extra and any(x['date'] == today for x in state['posted']):
             return {'status': 'already_published'}
         posted = {x['id'] for x in state['posted']}
         article = next((a for a in catalogue if a['id'] not in posted), None)
@@ -419,6 +419,7 @@ def notify_failure(result):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--dry-run', action='store_true')
+    parser.add_argument('--extra', action='store_true', help='오늘 이미 발행했어도 한 편 더 발행')
     action = parser.add_mutually_exclusive_group()
     action.add_argument('--confirm-url')
     action.add_argument('--clear-pending', action='store_true')
@@ -457,7 +458,8 @@ def main():
                 raise ValueError('실습 코드와 원고의 코드가 다릅니다. 원고를 다시 준비해야 합니다')
             run_lab(article['lab'])
     result = publish_daily(state_dir, catalogue, root=ROOT, publish=publish, verify=verify,
-                           dry_run=args.dry_run, check_login=lambda: read_posts(load_saved_cookies()))
+                           dry_run=args.dry_run, check_login=lambda: read_posts(load_saved_cookies()),
+                           allow_extra=args.extra)
     record = result.pop('record', None)
     if record and not args.dry_run:
         try:
@@ -483,6 +485,6 @@ if __name__ == '__main__':
         if os.environ.get('TECH_BLOG_STATE_DIR'):
             save_json(Path(os.environ['TECH_BLOG_STATE_DIR']) / 'status.json', result)
         print(json.dumps(result, ensure_ascii=False))
-        if len(sys.argv) == 1:  # 예약 발행만 알린다
+        if sys.argv[1:] in ([], ['--extra']):  # 실제 발행만 알린다
             notify_failure(result)
         raise SystemExit(1)

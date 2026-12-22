@@ -189,6 +189,14 @@ class LearningBlogTests(unittest.TestCase):
         self.assertEqual(self.publish()['status'], 'published')
         self.assertEqual(self.publish()['status'], 'already_published')
 
+    def test_extra_run_publishes_again_today_but_still_respects_pending(self):
+        self.assertEqual(self.publish()['status'], 'published')
+        self.assertEqual(self.publish(allow_extra=True)['status'], 'empty')  # 날짜 제한은 넘고 재고만 없음
+        path = self.root / 'state.json'
+        state = json.loads(path.read_text())
+        path.write_text(json.dumps(state | {'pending': {'id': 'x', 'title': 'x'}}))
+        self.assertEqual(self.publish(allow_extra=True)['status'], 'needs_confirmation')
+
     def test_pending_is_saved_before_call_and_blocks_next_day(self):
         def fail(_):
             state = json.loads((self.root / 'state.json').read_text())
