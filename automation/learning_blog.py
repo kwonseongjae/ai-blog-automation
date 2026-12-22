@@ -8,6 +8,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import tempfile
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -285,7 +286,8 @@ def save_json(path, data):
             os.unlink(name)
 
 
-def publish_daily(state_dir, catalogue, *, root, publish, verify, now=None, dry_run=False):
+def publish_daily(state_dir, catalogue, *, root, publish, verify, now=None, dry_run=False,
+                  check_login=None):
     fixed_time = now is not None
     now = now or datetime.now(timezone.utc)
     today = kst_day(now)
@@ -342,6 +344,8 @@ def publish_daily(state_dir, catalogue, *, root, publish, verify, now=None, dry_
         payload = article | {'html': body, 'marker': marker, 'hash': digest}
         if dry_run:
             return {'status': 'ready', 'id': article['id'], 'category': article['category']}
+        if check_login:  # 로그인 만료로 업로드 전에 끝날 때 확인 대기를 남기지 않는다
+            check_login()
         state['pending'] = {'id': article['id'], 'title': article['title'], 'date': today,
                             'target': BLOG, 'hash': digest, 'marker': marker}
         from automation.tistory_publisher import body_signature
@@ -399,6 +403,17 @@ def resolve_pending(state_dir, url=None, *, clear=False, verify=None, now=None):
         return {'status': 'confirmed' if not clear else 'cleared'}
 
 
+def notify_failure(result):
+    """알림 실패가 발행 결과를 바꾸지 않게 한다."""
+    try:
+        from automation.telegram_reports import failure_text, send
+        text = failure_text(result)
+        if text:
+            send(text)
+    except Exception as error:
+        print(json.dumps({'notify_error': type(error).__name__}))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--dry-run', action='store_true')
@@ -408,7 +423,7 @@ def main():
     parser.add_argument('--confirmed-not-published', action='store_true')
     args = parser.parse_args()
     state_dir = Path(os.environ['TECH_BLOG_STATE_DIR'])
-    from automation.tistory_publisher import publish, verify
+    from automation.tistory_publisher import load_saved_cookies, publish, read_posts, verify
     if args.confirm_url or args.clear_pending:
         if args.clear_pending and not args.confirmed_not_published:
             raise ValueError('관리 화면에서 미발행을 확인한 경우에만 --confirmed-not-published를 지정하세요')
@@ -440,7 +455,7 @@ def main():
                 raise ValueError('실습 코드와 원고의 코드가 다릅니다. 원고를 다시 준비해야 합니다')
             run_lab(article['lab'])
     result = publish_daily(state_dir, catalogue, root=ROOT, publish=publish, verify=verify,
-                           dry_run=args.dry_run)
+                           dry_run=args.dry_run, check_login=lambda: read_posts(load_saved_cookies()))
     record = result.pop('record', None)
     if record and not args.dry_run:
         try:
@@ -449,6 +464,8 @@ def main():
             result['record_error'] = f'{type(error).__name__}: {str(error)[:200]}'
     save_json(state_dir / 'status.json', result | {'checked_at': datetime.now(timezone.utc).isoformat()})
     print(json.dumps(result, ensure_ascii=False))
+    if not args.dry_run:
+        notify_failure(result)
     if result.get('record_error'):
         raise SystemExit(3)
     if result['status'] == 'needs_confirmation':
@@ -464,4 +481,6 @@ if __name__ == '__main__':
         if os.environ.get('TECH_BLOG_STATE_DIR'):
             save_json(Path(os.environ['TECH_BLOG_STATE_DIR']) / 'status.json', result)
         print(json.dumps(result, ensure_ascii=False))
+        if len(sys.argv) == 1:  # 예약 발행만 알린다
+            notify_failure(result)
         raise SystemExit(1)

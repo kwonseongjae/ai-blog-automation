@@ -16,6 +16,7 @@ from automation.learning_blog import BLOG, ROOT, kst_day
 
 SITE = f'https://{BLOG}'
 TITLE = 'Jack의 AI 개발노트'
+LOW_STOCK = 3
 UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36',
       'Accept-Language': 'ko-KR,ko;q=0.9'}
 
@@ -49,6 +50,25 @@ def send(text):
         raise RuntimeError(f'텔레그램 전송 실패: HTTP {r.status_code}')
 
 
+def failure_text(result):
+    """발행이 끝나지 않은 날의 원인과 할 일. 알릴 것이 없으면 None."""
+    status, message = result.get('status'), str(result.get('message', ''))
+    if status == 'needs_confirmation':
+        reason = f'확인 대기 중인 글이 있어 멈췄습니다: {result["pending"]["title"]}'
+        action = '관리 목록에 글이 있는지 확인한 뒤 대기를 정리해 주세요.'
+    elif status == 'empty':
+        reason, action = '발행할 원고가 없습니다.', '승인한 원고를 추가해 주세요.'
+    elif status == 'error' and 'auth/login' in message:
+        reason, action = '티스토리 로그인이 풀렸습니다.', '블로그용 크롬에서 다시 로그인해 주세요. 다음 실행부터 이어집니다.'
+    elif status == 'error':
+        reason, action = message[:200] or result.get('error', '원인 미상'), '서비스 기록을 확인해 주세요.'
+    elif result.get('record_error'):
+        reason, action = '글은 발행됐지만 저장소 기록에 실패했습니다.', '남은 커밋을 올려야 다음 글이 발행됩니다.'
+    else:
+        return None
+    return f'🚨 [{TITLE}] 오늘 발행 확인 필요\n원인: {reason}\n할 일: {action}'
+
+
 def daily_text(posted, catalogue_count, today, timer_next, last_result):
     """발행 상태만 담는다. 방문자·수익은 이 블로그에서 아직 수집하지 않는다."""
     today_posts = [p for p in posted if p.get('date') == today]
@@ -56,6 +76,8 @@ def daily_text(posted, catalogue_count, today, timer_next, last_result):
     lines = [f'📊 [{TITLE}] 일일 리포트 {today}', '',
              f'✅ 오늘 발행: {len(today_posts)}건' + ''.join(f'\n   └ {p["title"]}' for p in today_posts),
              f'📚 누적 발행 {len(posted)}편 / 준비된 원고 {catalogue_count}편 (남은 원고 {catalogue_count - len(posted)}편)']
+    if catalogue_count - len(posted) <= LOW_STOCK:
+        lines.append('⚠️ 원고 보충 필요: 이번 주 원고를 준비해 주세요')
     if last:
         lines.append(f'📝 마지막 글: {last["title"]}\n   {last["url"]}')
     lines += [f'⏰ 다음 발행 예정: {timer_next}', f'⚙️ 마지막 발행 서비스 결과: {last_result}',

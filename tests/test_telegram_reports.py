@@ -32,6 +32,24 @@ class TelegramReportsTest(unittest.TestCase):
     def test_daily_text_without_posts(self):
         self.assertIn('오늘 발행: 0건', t.daily_text([], 3, '2026-11-16', '-', '-'))
 
+    def test_daily_text_warns_when_stock_is_three_or_less(self):
+        self.assertIn('원고 보충 필요', t.daily_text([], 3, '2026-11-16', '-', '-'))
+        self.assertNotIn('원고 보충 필요', t.daily_text([], 4, '2026-11-16', '-', '-'))
+
+    def test_failure_text_names_cause_and_next_step(self):
+        expired = {'status': 'error', 'message': "Redirect location: 'https://www.tistory.com/auth/login?x'"}
+        self.assertIn('다시 로그인', t.failure_text(expired))
+        waiting = t.failure_text({'status': 'needs_confirmation', 'pending': {'title': '멈춘 글'}})
+        self.assertIn('멈춘 글', waiting)
+        self.assertIn('확인 대기', waiting)
+        self.assertIn('원고', t.failure_text({'status': 'empty'}))
+        self.assertIn('기록', t.failure_text({'status': 'published', 'record_error': 'push 실패'}))
+        self.assertIn('원고 검사', t.failure_text({'status': 'error', 'message': '원고 검사 오류'}))
+
+    def test_success_and_same_day_rerun_are_silent(self):
+        for status in ('published', 'already_published', 'busy', 'ready'):
+            self.assertIsNone(t.failure_text({'status': status}))
+
     def test_verify_text_marks_unindexed_and_unknown_separately(self):
         ads = {'adsense': False, 'adfit': False}
         text = t.verify_text([{'url': 'a', 'status': 200, 'ads': ads, 'google': False},

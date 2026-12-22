@@ -199,6 +199,15 @@ class LearningBlogTests(unittest.TestCase):
         result = self.publish(now=datetime(2026, 11, 14, 12, tzinfo=timezone.utc))
         self.assertEqual(result['status'], 'needs_confirmation')
 
+    def test_expired_login_stops_before_pending_and_recovers(self):
+        def expired():
+            raise RuntimeError('로그인 만료')
+        with self.assertRaises(RuntimeError):
+            self.publish(check_login=expired, publish=lambda _: self.fail('업로드하면 안 됨'))
+        path = self.root / 'state.json'
+        self.assertNotIn('pending', json.loads(path.read_text()) if path.exists() else {})
+        self.assertEqual(self.publish(check_login=lambda: None)['status'], 'published')
+
     def test_wrong_returned_url_and_failed_verification_never_mark_success(self):
         for kwargs in [{'publish': lambda _: 'https://jack-0314.tistory.com/2'},
                        {'verify': lambda *_: False}]:
