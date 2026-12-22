@@ -814,6 +814,68 @@
   }
  },
  {
+  "id": "daily-publish-outage",
+  "kind": "guide",
+  "category": "프로젝트 적용기",
+  "title": "티스토리 자동 발행이 24일 멈춘 이유: 로그인 만료보다 기록 순서가 문제였다",
+  "sources": [
+   "https://docs.python.org/3/tutorial/errors.html",
+   "https://github.com/kwonseongjae/ai-blog-automation/blob/main/docs/posts/evidence/daily-publish-outage.json"
+  ],
+  "markdown": "docs/posts/daily-publish-outage.md",
+  "checked_on": "2026-12-22",
+  "verification": "서비스 기록 25회를 집계하고, 수정 전후 publish_daily를 가짜 발행 함수로 사흘씩 조건별 1회 실행. 실제 티스토리 업로드 동작은 실험 범위에 없음.",
+  "assets": {
+   "cover": "docs/posts/assets/daily-publish-outage-cover.png",
+   "flow": "docs/posts/assets/daily-publish-outage-flow.png"
+  },
+  "cover_text": [
+   "블로그 자동화",
+   "24일 멈춤",
+   "기록 순서의 문제",
+   "로그인 확인을 대기 기록 앞으로"
+  ],
+  "diagram_title": "고친 뒤의 발행 순서",
+  "diagram_steps": [
+   [
+    "로그인 먼저 확인",
+    "실패하면 대기 없이 종료"
+   ],
+   [
+    "확인 대기 저장",
+    "중복 발행 방지"
+   ],
+   [
+    "업로드와 공개 확인",
+    "맞으면 완료로 변경"
+   ]
+  ],
+  "tags": [
+   "티스토리",
+   "자동 발행",
+   "Python 자동화",
+   "예약 작업",
+   "오류 해결"
+  ],
+  "related": [
+   "daily-publish-state",
+   "python-path-base"
+  ],
+  "search_anchor": "티스토리 자동 발행",
+  "target_query": "티스토리 자동 발행",
+  "demand": {
+   "grade": "B",
+   "basis": "구글 자동완성 2026-12-22: '티스토리 자동 발행'",
+   "checked_on": "2026-12-22"
+  },
+  "project": {
+   "name": "기술블로그 발행기",
+   "url": "https://github.com/kwonseongjae/ai-blog-automation",
+   "role": "로그인 확인 순서 수정, 실패 원인 알림 추가, 전후 비교 실험",
+   "result": "가짜 발행 함수 실험에서 로그인 복구 뒤 누적 발행이 0편에서 2편으로 바뀜"
+  }
+ },
+ {
   "id": "daily-publish-state",
   "kind": "guide",
   "category": "프로젝트 적용기",

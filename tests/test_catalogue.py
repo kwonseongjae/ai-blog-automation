@@ -27,7 +27,7 @@ class CatalogueTests(unittest.TestCase):
         ids = [e['id'] for e in catalogue]
         self.assertEqual(ids[:3], ['python-kst-date', 'python-path-base', 'ai-agent-first-task'])
         self.assertEqual(ids[-1], 'codex-headless-scripting-guide')
-        self.assertEqual(len(ids), 24)
+        self.assertEqual(len(ids), 25)
         validate_catalogue(catalogue, ROOT)
 
     def test_covers_keep_white_design(self):
