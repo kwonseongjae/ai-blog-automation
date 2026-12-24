@@ -88,5 +88,11 @@
     "title": "블로그 다크모드 글자 대비: 낮은 대비 17곳을 3곳으로 고쳐 재어 본 기록",
     "url": "https://jacks-aiblog.tistory.com/22",
     "date": "2026-12-24"
+  },
+  {
+    "id": "claude-hooks-guard-guide",
+    "title": "Claude Code hooks 사용법: 훅으로 명령 막기, 막히는 경우와 조용히 통과하는 경우 일곱 가지 확인",
+    "url": "https://jacks-aiblog.tistory.com/23",
+    "date": "2026-12-25"
   }
 ]
