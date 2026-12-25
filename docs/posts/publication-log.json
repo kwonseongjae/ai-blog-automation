@@ -94,5 +94,11 @@
     "title": "Claude Code hooks 사용법: 훅으로 명령 막기, 막히는 경우와 조용히 통과하는 경우 일곱 가지 확인",
     "url": "https://jacks-aiblog.tistory.com/23",
     "date": "2026-12-25"
+  },
+  {
+    "id": "claude-subagent-troubleshooting-guide",
+    "title": "Claude Code 서브에이전트가 안 불릴 때 점검하는 순서: 위치·머리글·이름·도구 설정을 하나씩 어겨 본 기록",
+    "url": "https://jacks-aiblog.tistory.com/24",
+    "date": "2026-12-26"
   }
 ]
