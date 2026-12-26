@@ -100,5 +100,11 @@
     "title": "Claude Code 서브에이전트가 안 불릴 때 점검하는 순서: 위치·머리글·이름·도구 설정을 하나씩 어겨 본 기록",
     "url": "https://jacks-aiblog.tistory.com/24",
     "date": "2026-12-26"
+  },
+  {
+    "id": "claude-headless-scripting-guide",
+    "title": "Claude Code headless(-p) 스크립트 실행: 출력 형식과 종료 코드, 조용히 실패하는 경우를 확인한 기록",
+    "url": "https://jacks-aiblog.tistory.com/25",
+    "date": "2026-12-27"
   }
 ]
