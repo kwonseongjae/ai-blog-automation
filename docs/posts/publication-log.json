@@ -106,5 +106,11 @@
     "title": "Claude Code headless(-p) 스크립트 실행: 출력 형식과 종료 코드, 조용히 실패하는 경우를 확인한 기록",
     "url": "https://jacks-aiblog.tistory.com/25",
     "date": "2026-12-27"
+  },
+  {
+    "id": "codex-headless-scripting-guide",
+    "title": "codex exec 스크립트 실행: 읽기 전용에서 파일 없이 종료 코드 0이 나왔다",
+    "url": "https://jacks-aiblog.tistory.com/26",
+    "date": "2026-12-28"
   }
 ]
