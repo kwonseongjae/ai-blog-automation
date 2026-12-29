@@ -112,5 +112,11 @@
     "title": "codex exec 스크립트 실행: 읽기 전용에서 파일 없이 종료 코드 0이 나왔다",
     "url": "https://jacks-aiblog.tistory.com/26",
     "date": "2026-12-28"
+  },
+  {
+    "id": "selenium-session-not-created",
+    "title": "session not created: Selenium에서 크롬 158에 드라이버 157은 되고 156은 막혔다",
+    "url": "https://jacks-aiblog.tistory.com/27",
+    "date": "2026-12-29"
   }
 ]
