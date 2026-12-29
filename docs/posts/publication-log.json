@@ -118,5 +118,11 @@
     "title": "session not created: Selenium에서 크롬 158에 드라이버 157은 되고 156은 막혔다",
     "url": "https://jacks-aiblog.tistory.com/27",
     "date": "2026-12-29"
+  },
+  {
+    "id": "apps-script-offline-queue",
+    "title": "Apps Script 웹앱에서 Service Worker가 등록되지 않는 이유와 오프라인 대안",
+    "url": "https://jacks-aiblog.tistory.com/28",
+    "date": "2026-12-30"
   }
 ]
