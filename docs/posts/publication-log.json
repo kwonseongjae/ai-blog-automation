@@ -124,5 +124,11 @@
     "title": "Apps Script 웹앱에서 Service Worker가 등록되지 않는 이유와 오프라인 대안",
     "url": "https://jacks-aiblog.tistory.com/28",
     "date": "2026-12-30"
+  },
+  {
+    "id": "git-add-undo-guide",
+    "title": "git add 취소: 첫 커밋 전에는 git restore가 실패했다, 상황별 명령 4가지",
+    "url": "https://jacks-aiblog.tistory.com/29",
+    "date": "2026-12-31"
   }
 ]
