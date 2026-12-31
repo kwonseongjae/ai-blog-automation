@@ -130,5 +130,11 @@
     "title": "git add 취소: 첫 커밋 전에는 git restore가 실패했다, 상황별 명령 4가지",
     "url": "https://jacks-aiblog.tistory.com/29",
     "date": "2026-12-31"
+  },
+  {
+    "id": "sheets-phone-raw",
+    "title": "구글 시트 전화번호의 +가 사라질 때: Sheets API에서 RAW로 저장해 해결했다",
+    "url": "https://jacks-aiblog.tistory.com/30",
+    "date": "2027-01-01"
   }
 ]
