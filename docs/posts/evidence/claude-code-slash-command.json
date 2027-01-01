@@ -1,0 +1,51 @@
+{
+ "checked_on": "2027-01-01",
+ "environment": "Claude Code 2.1.358, haiku, claude -p, 조건별 1회",
+ "results": [
+  {
+   "input": "/args 성재 2027",
+   "body": "영=$0 하나=$1 둘=$2",
+   "output": "영=성재 하나=2027 둘=$2"
+  },
+  {
+   "input": "/args \"권 성재\" 2027 끝",
+   "output": "영=권 성재 하나=2027 둘=끝"
+  },
+  {
+   "input": "/sub (docs/sub.md)",
+   "output": "명령 없음 안내",
+   "exit": 0
+  },
+  {
+   "input": "/docs:sub",
+   "output": "MARK-SUB",
+   "exit": 0
+  },
+  {
+   "input": "/plain (plain.txt)",
+   "output": "명령 없음 안내",
+   "exit": 0
+  },
+  {
+   "input": "/HELLO",
+   "output": "명령 없음 안내",
+   "exit": 0
+  },
+  {
+   "input": "안녕 /hello 성재 2027",
+   "output": "실행됨"
+  },
+  {
+   "input": "/ref (@note.txt)",
+   "output": "메모 내용"
+  },
+  {
+   "input": "/year (date +%Y)",
+   "output": "2027"
+  },
+  {
+   "input": "/hello, 같은 이름의 스킬 추가 뒤",
+   "output": "스킬이 실행됨"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "원고 채우기 예제",
+  "version": "1.0",
+  "description": "버튼을 누르면 확장 안의 원고를 편집 화면에 넣는다. 저장과 발행은 하지 않는다.",
+  "action": { "default_title": "원고 채우기" },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["activeTab", "scripting"]
+}

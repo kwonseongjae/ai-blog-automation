@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><title>연습 편집기</title>
+<input id="title"><div id="editor" contenteditable="true"></div>
+<p id="state">저장할 내용 없음</p>
+<script>document.addEventListener("input", () => { document.querySelector("#state").textContent = "제목 " + document.querySelector("#title").value.length + "자"; });</script>

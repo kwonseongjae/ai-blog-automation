@@ -1668,5 +1668,391 @@
    "basis": "구글 자동완성 2026-12-22: 'wsl 메모리 줄이기'",
    "checked_on": "2026-12-22"
   }
+ },
+ {
+  "id": "python-json-encoding-growth",
+  "kind": "guide",
+  "category": "실패와 해결",
+  "title": "python json 한글 깨짐: 읽는 인코딩 하나로 설정 파일이 34KB에서 3.1GB가 됐다",
+  "sources": [
+   "https://docs.python.org/3/library/json.html",
+   "https://docs.python.org/3/library/functions.html#open"
+  ],
+  "markdown": "docs/posts/python-json-encoding-growth.md",
+  "checked_on": "2027-01-01",
+  "verification": "임시 JSON 파일로 10회 반복 실행. 실제 설정 파일 크기는 2026-12-22~29 기록.",
+  "assets": {
+   "cover": "docs/posts/assets/python-json-encoding-growth-cover.png",
+   "flow": "docs/posts/assets/python-json-encoding-growth-flow.png"
+  },
+  "cover_text": [
+   "Python 인코딩",
+   "JSON 한글 깨짐",
+   "켤 때마다 2배",
+   "설정 파일 3.1GB의 원인"
+  ],
+  "diagram_title": "깨진 글자가 불어나는 순서",
+  "diagram_steps": [
+   [
+    "UTF-8로 저장",
+    "한글 1글자 = 3바이트"
+   ],
+   [
+    "latin-1로 읽기",
+    "1글자가 3글자로 보임"
+   ],
+   [
+    "UTF-8로 다시 저장",
+    "깨진 글자마다 2바이트"
+   ]
+  ],
+  "tags": [
+   "Python",
+   "JSON",
+   "인코딩",
+   "오류 해결"
+  ],
+  "related": [
+   "selenium-session-not-created"
+  ],
+  "search_anchor": "python json 한글 깨짐",
+  "target_query": "python json 한글 깨짐",
+  "demand": {
+   "grade": "B",
+   "basis": "구글 자동완성 2027-01-01: 'python json 한글 깨짐'",
+   "checked_on": "2027-01-01"
+  }
+ },
+ {
+  "id": "git-worktree-guide",
+  "kind": "guide",
+  "category": "프로젝트 적용기",
+  "title": "git worktree 사용법: 발행 폴더를 건드리지 않고 원고를 쓰는 법과 막힌 경우 4가지",
+  "sources": [
+   "https://git-scm.com/docs/git-worktree",
+   "https://git-scm.com/docs/gitignore"
+  ],
+  "markdown": "docs/posts/git-worktree-guide.md",
+  "checked_on": "2027-01-01",
+  "verification": "git 2.43.0, 새 연습 저장소에서 명령별 1회 실행.",
+  "assets": {
+   "cover": "docs/posts/assets/git-worktree-guide-cover.png",
+   "flow": "docs/posts/assets/git-worktree-guide-flow.png"
+  },
+  "cover_text": [
+   "Git 작업 폴더",
+   "git worktree",
+   "폴더 하나 더",
+   "막힌 경우 4가지"
+  ],
+  "diagram_title": "원고 폴더를 따로 두는 순서",
+  "diagram_steps": [
+   [
+    "폴더와 브랜치 만들기",
+    "git worktree add"
+   ],
+   [
+    "원고 폴더에서 커밋",
+    "발행 폴더는 그대로"
+   ],
+   [
+    "합치고 정리하기",
+    "merge 후 worktree remove"
+   ]
+  ],
+  "tags": [
+   "Git",
+   "git worktree",
+   "개발 환경",
+   "블로그 자동화"
+  ],
+  "related": [
+   "git-add-undo-guide",
+   "daily-publish-outage"
+  ],
+  "search_anchor": "git worktree 사용법",
+  "target_query": "git worktree 사용법",
+  "demand": {
+   "grade": "B",
+   "basis": "구글 자동완성 2027-01-01: 'git worktree 사용법'",
+   "checked_on": "2027-01-01"
+  }
+ },
+ {
+  "id": "selenium-login-persist",
+  "kind": "guide",
+  "category": "프로젝트 적용기",
+  "title": "셀레니움 로그인 유지: 프로필을 써도 강제 종료하면 쿠키가 사라졌다",
+  "sources": [
+   "https://www.selenium.dev/documentation/webdriver/interactions/cookies/",
+   "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies"
+  ],
+  "markdown": "docs/posts/selenium-login-persist.md",
+  "checked_on": "2027-01-01",
+  "verification": "로컬 연습 서버와 크롬 158.0.8127.36, 화면 없이 실행. 조건별 3회.",
+  "assets": {
+   "cover": "docs/posts/assets/selenium-login-persist-cover.png",
+   "flow": "docs/posts/assets/selenium-login-persist-flow.png"
+  },
+  "cover_text": [
+   "Selenium 쿠키",
+   "로그인 유지",
+   "강제 종료가 문제",
+   "프로필과 종료 방법 비교"
+  ],
+  "diagram_title": "다음 실행까지 로그인을 남기기",
+  "diagram_steps": [
+   [
+    "프로필 폴더 지정",
+    "--user-data-dir"
+   ],
+   [
+    "정상 종료",
+    "driver.quit()"
+   ],
+   [
+    "다음 실행에서 확인",
+    "풀렸으면 사람이 로그인"
+   ]
+  ],
+  "tags": [
+   "Selenium",
+   "쿠키",
+   "로그인 유지",
+   "브라우저 자동화"
+  ],
+  "related": [
+   "selenium-session-not-created",
+   "python-json-encoding-growth"
+  ],
+  "search_anchor": "셀레니움 로그인 유지",
+  "target_query": "셀레니움 로그인 유지",
+  "demand": {
+   "grade": "B",
+   "basis": "구글 자동완성 2027-01-01: '셀레니움 로그인 유지'",
+   "checked_on": "2027-01-01"
+  }
+ },
+ {
+  "id": "claude-code-slash-command-guide",
+  "kind": "guide",
+  "category": "AI 시작하기",
+  "title": "Claude Code 슬래시 명령어 만들기: $1은 첫 번째가 아니라 두 번째 값이었다",
+  "sources": [
+   "https://code.claude.com/docs/en/skills",
+   "https://code.claude.com/docs/en/headless"
+  ],
+  "markdown": "docs/posts/claude-code-slash-command-guide.md",
+  "checked_on": "2027-01-01",
+  "verification": "Claude Code 2.1.358, 임시 폴더에서 조건별 1회 실행.",
+  "assets": {
+   "cover": "docs/posts/assets/claude-code-slash-command-guide-cover.png",
+   "flow": "docs/posts/assets/claude-code-slash-command-guide-flow.png"
+  },
+  "cover_text": [
+   "Claude Code",
+   "슬래시 명령어",
+   "$1은 두 번째 값",
+   "파일 하나로 만들기"
+  ],
+  "diagram_title": "명령어 하나를 만드는 순서",
+  "diagram_steps": [
+   [
+    "파일 만들기",
+    ".claude/commands/hello.md"
+   ],
+   [
+    "값 받을 자리 넣기",
+    "$ARGUMENTS, $0, $1"
+   ],
+   [
+    "표식으로 확인하기",
+    "claude -p \"/hello 성재\""
+   ]
+  ],
+  "tags": [
+   "Claude Code",
+   "슬래시 명령어",
+   "스킬",
+   "AI 코딩"
+  ],
+  "related": [
+   "skills-first-guide",
+   "skills-troubleshooting-guide",
+   "claude-headless-scripting-guide"
+  ],
+  "search_anchor": "Claude Code 슬래시",
+  "target_query": "claude code 슬래시 명령어",
+  "demand": {
+   "grade": "B",
+   "basis": "구글 자동완성 2027-01-01: 'claude code 슬래시 명령어'",
+   "checked_on": "2027-01-01"
+  }
+ },
+ {
+  "id": "sqlite-database-locked",
+  "kind": "guide",
+  "category": "실패와 해결",
+  "title": "sqlite database is locked: timeout을 늘려도 바로 실패한 경우까지 재현했다",
+  "sources": [
+   "https://docs.python.org/3/library/sqlite3.html",
+   "https://www.sqlite.org/wal.html",
+   "https://www.sqlite.org/lang_transaction.html"
+  ],
+  "markdown": "docs/posts/sqlite-database-locked.md",
+  "checked_on": "2027-01-01",
+  "verification": "연결 두 개를 같은 프로그램에서 열어 조건별 1회 실행.",
+  "assets": {
+   "cover": "docs/posts/assets/sqlite-database-locked-cover.png",
+   "flow": "docs/posts/assets/sqlite-database-locked-flow.png"
+  },
+  "cover_text": [
+   "SQLite 오류",
+   "database is locked",
+   "기다려도 실패할 때",
+   "timeout과 WAL 비교"
+  ],
+  "diagram_title": "잠김 오류를 좁히는 순서",
+  "diagram_steps": [
+   [
+    "누가 잡고 있나",
+    "끝나지 않은 쓰기 찾기"
+   ],
+   [
+    "기다릴 시간 주기",
+    "timeout, WAL"
+   ],
+   [
+    "그래도 바로 실패하면",
+    "BEGIN IMMEDIATE"
+   ]
+  ],
+  "tags": [
+   "SQLite",
+   "Python",
+   "오류 해결",
+   "동시 실행"
+  ],
+  "related": [
+   "python-json-encoding-growth"
+  ],
+  "search_anchor": "sqlite database",
+  "target_query": "sqlite database is locked",
+  "demand": {
+   "grade": "B",
+   "basis": "구글 자동완성 2027-01-01: 'sqlite database is locked'",
+   "checked_on": "2027-01-01"
+  }
+ },
+ {
+  "id": "single-run-lock",
+  "kind": "guide",
+  "category": "프로젝트 적용기",
+  "title": "파이썬 중복 실행 방지: 강제 종료하고 멈춰 보니 잠금 방식마다 달랐다",
+  "sources": [
+   "https://docs.python.org/3/library/fcntl.html",
+   "https://docs.python.org/3/library/os.html#os.open"
+  ],
+  "markdown": "docs/posts/single-run-lock.md",
+  "checked_on": "2027-01-01",
+  "verification": "잠금 방식 3가지에서 겹침·강제 종료, flock에서 멈춤을 실행. PID 방식의 시간 한도는 실행하지 않음.",
+  "assets": {
+   "cover": "docs/posts/assets/single-run-lock-cover.png",
+   "flow": "docs/posts/assets/single-run-lock-flow.png"
+  },
+  "cover_text": [
+   "예약 작업 잠금",
+   "중복 실행 방지",
+   "죽었을 때가 다르다",
+   "잠금 방식 3가지 비교"
+  ],
+  "diagram_title": "잠금을 고르는 순서",
+  "diagram_steps": [
+   [
+    "겹치면 막히나",
+    "두 번째 실행은 끝내기"
+   ],
+   [
+    "죽으면 풀리나",
+    "강제 종료 뒤 다시 실행"
+   ],
+   [
+    "멈추면 어떻게 하나",
+    "시간 한도 정하기"
+   ]
+  ],
+  "tags": [
+   "Python",
+   "자동화",
+   "파일 잠금",
+   "예약 실행"
+  ],
+  "related": [
+   "python-path-base",
+   "daily-publish-state"
+  ],
+  "search_anchor": "파이썬 중복 실행 방지",
+  "target_query": "파이썬 중복 실행 방지",
+  "demand": {
+   "grade": "B",
+   "basis": "구글 자동완성 2027-01-01: '파이썬 중복 실행 방지'",
+   "checked_on": "2027-01-01"
+  }
+ },
+ {
+  "id": "chrome-extension-draft-filler",
+  "kind": "guide",
+  "category": "프로젝트 적용기",
+  "title": "크롬 확장프로그램 만들기: 버튼 한 번으로 원고를 편집 화면에 넣는 최소 예제",
+  "sources": [
+   "https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world",
+   "https://developer.chrome.com/docs/extensions/develop/concepts/activeTab",
+   "https://developer.chrome.com/docs/extensions/reference/api/scripting"
+  ],
+  "markdown": "docs/posts/chrome-extension-draft-filler.md",
+  "checked_on": "2027-01-01",
+  "verification": "연습 페이지에서 테스트용 크롬 158로 실행. 일반 크롬은 명령줄 로드가 안 되는 것만 확인.",
+  "assets": {
+   "cover": "docs/posts/assets/chrome-extension-draft-filler-cover.png",
+   "flow": "docs/posts/assets/chrome-extension-draft-filler-flow.png"
+  },
+  "cover_text": [
+   "Manifest V3",
+   "크롬 확장프로그램",
+   "원고 넣는 버튼",
+   "파일 3개로 시작하기"
+  ],
+  "diagram_title": "버튼을 눌렀을 때 일어나는 일",
+  "diagram_steps": [
+   [
+    "버튼 누르기",
+    "지금 탭만 허용"
+   ],
+   [
+    "원고 읽기",
+    "확장 안의 draft.json"
+   ],
+   [
+    "편집 칸에 넣기",
+    "저장은 사람이 직접"
+   ]
+  ],
+  "tags": [
+   "크롬 확장프로그램",
+   "JavaScript",
+   "Manifest V3",
+   "블로그 자동화"
+  ],
+  "related": [
+   "selenium-login-persist",
+   "daily-publish-state"
+  ],
+  "search_anchor": "크롬 확장프로그램 만들기",
+  "target_query": "크롬 확장프로그램 만들기",
+  "demand": {
+   "grade": "B",
+   "basis": "구글 자동완성 2027-01-01: '크롬 확장프로그램 만들기'",
+   "checked_on": "2027-01-01"
+  }
  }
 ]

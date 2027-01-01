@@ -1,0 +1,24 @@
+{
+ "checked_on": "2027-01-01",
+ "environment": "크롬 158.0.8127.36(테스트용), Selenium 4.31.1, headless, 로컬 서버",
+ "runs_per_condition": 3,
+ "results": {
+  "프로필 없음 + quit": [],
+  "프로필 있음 + quit": [
+   "keep_login"
+  ],
+  "프로필 있음 + 바로 강제 종료": [],
+  "프로필 있음 + 40초 뒤 강제 종료": [
+   "keep_login",
+   "session_login"
+  ]
+ },
+ "cookie_restore": {
+  "페이지 열기 전": "InvalidCookieDomainException",
+  "연 뒤": [
+   "keep_login",
+   "session_login"
+  ],
+  "runs": 1
+ }
+}

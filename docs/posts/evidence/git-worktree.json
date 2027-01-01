@@ -1,0 +1,39 @@
+{
+ "checked_on": "2027-01-01",
+ "environment": "git 2.43.0, 새 연습 저장소",
+ "results": [
+  {
+   "command": "git worktree add ../blog-drafts -b drafts",
+   "exit": 0
+  },
+  {
+   "command": "git switch main (원고 폴더)",
+   "exit": 128,
+   "message": "fatal: 'main' is already used by worktree"
+  },
+  {
+   "command": "git worktree add ../x main",
+   "exit": 128,
+   "message": "fatal: 'main' is already used by worktree"
+  },
+  {
+   "command": "git worktree remove (수정 중)",
+   "exit": 128,
+   "message": "contains modified or untracked files, use --force to delete it"
+  },
+  {
+   "command": "git branch -d drafts (worktree 남음)",
+   "exit": 1,
+   "message": "cannot delete branch 'drafts' used by worktree"
+  },
+  {
+   "command": "mv 뒤 worktree list / prune",
+   "exit": 0,
+   "message": "prunable 표시 후 연결 정보 삭제, 옮긴 폴더는 not a git repository"
+  }
+ ],
+ "not_run": [
+  "git worktree move",
+  "git worktree repair"
+ ]
+}
